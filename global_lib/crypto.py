@@ -1,9 +1,9 @@
 """Org-wide crypto helpers exported by global-lib (a GLOBAL shared library)."""
 
 
-def encrypt(data, key=None):
-    """Return a (toy) encrypted form of data."""
-    return f"enc({data})"
+def encrypt(data, key=None, algorithm="aes256"):
+    """Return a (toy) encrypted form of data using the named algorithm."""
+    return f"{algorithm}:enc({data})"
 
 
 def decrypt(token, key=None):
