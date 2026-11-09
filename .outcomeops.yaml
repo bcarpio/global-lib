@@ -1,0 +1,29 @@
+# .outcomeops.yaml - OutcomeOps AI Assist repository configuration
+#
+# global-lib is a GLOBAL shared library (lives in an is_global workspace). Its
+# symbols (global_lib.crypto, global_lib.observability) are in every repo's
+# cross-repo resolution scope (ADR-056 section 6), so any repo that imports them
+# binds, and a PR changing them flags consumers portfolio-wide.
+
+version: "1.0"
+
+code_generation:
+  backend: "python"
+  source_roots: ["global_lib"]
+
+project_context: |
+  global-lib is a tiny Python library placed in the Global Shared Libraries
+  (is_global) workspace to exercise OutcomeOps cross-workspace / global symbol
+  resolution (ADR-056). Consumers in other workspaces import global_lib.crypto
+  and global_lib.observability and call encrypt / emit across the workspace
+  boundary without an explicit grant, because the library is global.
+
+testing:
+  framework: "pytest"
+  test_directory: "tests"
+  min_coverage: 0
+
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["python"]
